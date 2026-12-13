@@ -1,0 +1,11 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.clatterkit/sounds",
+  "title": "Clatterkit sound effects",
+  "description": "Search sound effects and music for videos and games, play previews, and download free CC0 sounds.",
+  "version": "1.0.0",
+  "websiteUrl": "https://clatterkit.com/ai",
+  "remotes": [
+    { "type": "streamable-http", "url": "https://clatterkit.com/mcp/sounds" }
+  ]
+}

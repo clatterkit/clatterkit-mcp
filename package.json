@@ -1,0 +1,15 @@
+{
+  "name": "clatterkit-mcp",
+  "version": "1.0.0",
+  "description": "Stdio bridge to the hosted Clatterkit MCP server (sound effects search for AI apps)",
+  "license": "MIT",
+  "author": "Clatterkit",
+  "homepage": "https://clatterkit.com/ai",
+  "repository": { "type": "git", "url": "git+https://github.com/hiveona/clatterkit-mcp.git" },
+  "type": "module",
+  "bin": { "clatterkit-mcp": "bin/clatterkit-mcp.mjs" },
+  "files": ["bin/"],
+  "engines": { "node": ">=18" },
+  "keywords": ["mcp", "model-context-protocol", "sound-effects", "sfx", "audio", "clatterkit"],
+  "private": true
+}
