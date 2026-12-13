@@ -7,7 +7,7 @@
 // them to the hosted endpoint (Streamable HTTP), and writes the replies to stdout.
 // No dependencies, no keys: it uses the no-sign-in endpoint https://clatterkit.com/mcp/sounds.
 //
-// Usage: npx -y github:hiveona/clatterkit-mcp [url]
+// Usage: npx -y github:clatterkit/clatterkit-mcp [url]
 //        (or set CLATTERKIT_MCP_URL). Logs go to stderr.
 
 import { createInterface } from "node:readline";

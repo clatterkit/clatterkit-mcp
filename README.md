@@ -4,6 +4,8 @@ Let Claude, Cursor, VS Code, Windsurf or any [MCP](https://modelcontextprotocol.
 
 The server is hosted by Clatterkit. You don't install or run anything: you add a URL to your app.
 
+![A small MCP client using the stdio bridge to list the tools and search for "door slam" on the live server](docs/demo.gif)
+
 | Endpoint | Sign-in | What it can do |
 | --- | --- | --- |
 | `https://clatterkit.com/mcp/sounds` | None | Search, previews, sound sets, details, more like this, free (CC0) downloads |
@@ -83,13 +85,15 @@ If your app can only start local (stdio) servers, use the bridge in this reposit
   "mcpServers": {
     "clatterkit": {
       "command": "npx",
-      "args": ["-y", "github:hiveona/clatterkit-mcp"]
+      "args": ["-y", "github:clatterkit/clatterkit-mcp"]
     }
   }
 }
 ```
 
 Or from a copy of this repository: `"command": "node", "args": ["/path/to/clatterkit-mcp/bin/clatterkit-mcp.mjs"]`.
+
+To try it from a copy of this repository, run `node examples/search.mjs "door slam"`: a small example client starts the bridge, lists the tools and runs one search (the GIF above shows it).
 
 The bridge connects to `/mcp/sounds` and does not sign in. For the signed-in endpoint from a stdio-only app, use a bridge that handles OAuth, such as [`mcp-remote`](https://www.npmjs.com/package/mcp-remote): `"args": ["-y", "mcp-remote", "https://clatterkit.com/mcp/all-access"]`.
 
