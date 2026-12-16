@@ -1,6 +1,6 @@
 {
   "name": "clatterkit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find sound effects and music for games and videos, and put the files in your project. Free sounds are CC0.",
   "author": { "name": "Clatterkit", "url": "https://clatterkit.com" },
   "homepage": "https://clatterkit.com/ai",
@@ -14,7 +14,7 @@
     "shortDescription": "Sounds for games and videos",
     "longDescription": "Describe a sound in plain words and get matches you can listen to. Ask for everything a game or video needs in one go, and have the files put in your project with clear names, in the format your engine uses. Free sounds are CC0: use them anywhere, no credit needed. No account needed to start.",
     "developerName": "Clatterkit",
-    "category": "Design",
+    "category": "Creativity",
     "capabilities": ["Read", "Write"],
     "websiteURL": "https://clatterkit.com/ai",
     "privacyPolicyURL": "https://clatterkit.com/privacy",

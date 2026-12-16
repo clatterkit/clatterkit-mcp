@@ -6,7 +6,7 @@
       "name": "clatterkit",
       "source": { "source": "local", "path": "./plugins/clatterkit" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_USE" },
-      "category": "Design"
+      "category": "Creativity"
     }
   ]
 }
