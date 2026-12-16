@@ -13,6 +13,26 @@ The server is hosted by Clatterkit. You don't install or run anything: you add a
 
 Both speak **Streamable HTTP**. This repository holds the documentation, the registry manifest ([`server.json`](server.json)) and an optional [stdio bridge](#clients-without-remote-mcp-stdio-bridge) for apps that can only start local servers. The server code is not open source.
 
+## Plugin for Claude Code and Codex
+
+The plugin adds the connection and a skill that finds the sounds a project needs and puts the files in it. A few downloads a day work without an account; sign in with a free account for every free sound.
+
+Claude Code:
+
+```sh
+claude plugin marketplace add clatterkit/clatterkit-mcp
+claude plugin install clatterkit@clatterkit
+```
+
+Codex:
+
+```sh
+codex plugin marketplace add clatterkit/clatterkit-mcp
+codex plugin add clatterkit@clatterkit
+```
+
+Start a new session and ask, for example, "Find the sounds my platformer needs and add them as ogg". What is inside and what it sends: [plugins/clatterkit](plugins/clatterkit/README.md).
+
 ## Setup
 
 Use `https://clatterkit.com/mcp/sounds` to start. Swap in `https://clatterkit.com/mcp/all-access` if you want to sign in (see [Sign-in](#sign-in)).

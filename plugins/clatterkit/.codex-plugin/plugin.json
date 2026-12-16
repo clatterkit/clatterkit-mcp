@@ -1,0 +1,31 @@
+{
+  "name": "clatterkit",
+  "version": "1.0.0",
+  "description": "Find sound effects and music for games and videos, and put the files in your project. Free sounds are CC0.",
+  "author": { "name": "Clatterkit", "url": "https://clatterkit.com" },
+  "homepage": "https://clatterkit.com/ai",
+  "repository": "https://github.com/clatterkit/clatterkit-mcp",
+  "license": "MIT",
+  "keywords": ["sound-effects", "sfx", "audio", "music", "gamedev", "video", "cc0"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Clatterkit",
+    "shortDescription": "Sounds for games and videos",
+    "longDescription": "Describe a sound in plain words and get matches you can listen to. Ask for everything a game or video needs in one go, and have the files put in your project with clear names, in the format your engine uses. Free sounds are CC0: use them anywhere, no credit needed. No account needed to start.",
+    "developerName": "Clatterkit",
+    "category": "Design",
+    "capabilities": ["Read", "Write"],
+    "websiteURL": "https://clatterkit.com/ai",
+    "privacyPolicyURL": "https://clatterkit.com/privacy",
+    "termsOfServiceURL": "https://clatterkit.com/terms",
+    "defaultPrompt": [
+      "Find the sounds my platformer needs",
+      "Find a heavy metal door slam",
+      "Add click and confirm sounds to my app"
+    ],
+    "brandColor": "#151515",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}

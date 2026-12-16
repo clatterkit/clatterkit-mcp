@@ -1,0 +1,12 @@
+{
+  "name": "clatterkit",
+  "owner": { "name": "Clatterkit" },
+  "description": "Sound effects and music from clatterkit.com",
+  "plugins": [
+    {
+      "name": "clatterkit",
+      "source": "./plugins/clatterkit",
+      "description": "Find sound effects and music for games and videos, and put the files in your project. Free sounds are CC0."
+    }
+  ]
+}

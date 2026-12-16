@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "clatterkit": {
+      "type": "http",
+      "url": "https://clatterkit.com/mcp/sounds"
+    }
+  }
+}
