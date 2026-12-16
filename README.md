@@ -9,13 +9,13 @@ The server is hosted by Clatterkit. You don't install or run anything: you add a
 | Endpoint | Sign-in | What it can do |
 | --- | --- | --- |
 | `https://clatterkit.com/mcp/sounds` | None | Search, previews, sound sets, details, more like this, free (CC0) downloads |
-| `https://clatterkit.com/mcp/all-access` | Your Clatterkit account (OAuth) | All of the above, plus paid downloads and making new sounds with AI (`generate_sound`) |
+| `https://clatterkit.com/mcp/all-access` | Your Clatterkit account (OAuth) | All of the above, plus every free sound, your Pro downloads if you have Pro, and saved projects |
 
 Both speak **Streamable HTTP**. This repository holds the documentation, the registry manifest ([`server.json`](server.json)) and an optional [stdio bridge](#clients-without-remote-mcp-stdio-bridge) for apps that can only start local servers. The server code is not open source.
 
 ## Plugin for Claude Code and Codex
 
-The plugin adds the connection and a skill that finds the sounds a project needs and puts the files in it. A few downloads a day work without an account; sign in with a free account for every free sound.
+The plugin adds the connection and two skills: one adds sounds to a whole game, with a page where you pick them by ear, and one finds single sounds and music. 25 downloads a day work without an account; sign in with a free account for every free sound.
 
 Claude Code:
 
@@ -31,7 +31,7 @@ codex plugin marketplace add clatterkit/clatterkit-mcp
 codex plugin add clatterkit@clatterkit
 ```
 
-Start a new session and ask, for example, "Find the sounds my platformer needs and add them as ogg". What is inside and what it sends: [plugins/clatterkit](plugins/clatterkit/README.md).
+Start a new session and ask, for example, "Add sounds to my game". What is inside and what it sends: [plugins/clatterkit](plugins/clatterkit/README.md).
 
 ## Setup
 
@@ -128,12 +128,14 @@ The bridge connects to `/mcp/sounds` and does not sign in. For the signed-in end
 | `more_like_this` | `id`, `limit` | Sounds similar to one sound, for finding variations. |
 | `list_categories` | none | The kinds of sound (Impacts, Whooshes, UI, Music...) with how many sounds and free sounds each has. |
 | `get_download_link` | `id`, `used_for` | A direct download link. Free sounds: a permanent link. Paid sounds: a link that works for one hour, only for a signed-in account that can download them; otherwise it explains how to unlock the sound. |
-| `account_status` | none | Whether you're signed in, your plan, and what you have left: paid downloads, AI generations and Sparks. |
-| `generate_sound` | `prompt` (required), `seconds` (0.5 to 10), `style`, `used_for` | Makes a new sound effect with AI when search finds nothing that fits. Needs `/mcp/all-access` and costs AI generations or Sparks (see below). Returns download links that work for 24 hours. |
+| `compare_sounds` | `ids` | Puts a few sounds side by side to help choose. |
+| `make_pick_page`, `get_picks` | see the tool | Makes a page where a person listens and picks a sound for each slot, then reads what they picked. |
+| `save_project_sounds`, `get_project`, `list_projects` | see the tool | Keeps a list of the sounds in your game on your account, so you can swap them on the site. Signed in only. |
+| `account_status` | none | Whether you're signed in, your plan and what you can download. |
 
 `used_for` is optional and anonymous: a few words on what the sounds are for ("Godot platformer", "YouTube intro") that help Clatterkit decide which sounds to make next. Never put names or personal details in it.
 
-All tools except `generate_sound` only read: they can't buy anything or change your account.
+No tool can buy anything. `make_pick_page` and `save_project_sounds` save what you ask them to; the rest only read.
 
 ## Sign-in
 
@@ -144,15 +146,6 @@ All tools except `generate_sound` only read: they can't buy anything or change y
 3. The app gets a token for your account only and refreshes it by itself. It never sees your password.
 
 To disconnect, remove the connector or server from your app. You need to sign in again only if the app asks.
-
-## Sparks
-
-Making sounds with `generate_sound` costs **Sparks** (or AI generations, if your plan includes them; those are used first).
-
-- Every signed-in account gets free Sparks each day: 3 a day for new accounts, 5 a day once one of your sounds is approved for the library. The daily top-up stops at 15.
-- 1 Spark makes one generation: 3 takes when you set `seconds`, 1 take when the model picks the length.
-- When you run out, the tool says when more arrive. `account_status` shows how many you have.
-- Searching and downloading library sounds never costs Sparks, so search first.
 
 ## Sounds have their own license
 

@@ -4,11 +4,11 @@ Ask Claude or Codex for sound effects and music in plain words. It searches [Cla
 
 Try:
 
-- "Find the sounds my platformer needs and add them as ogg"
+- "Add sounds to my game"
 - "Find a heavy metal door slam, under 2 seconds"
 - "Swap the coin sound for something softer"
 
-No account is needed to search, listen and download a few sounds a day. Sign in with a free account to download every free sound: in Claude Code type `/mcp`, choose clatterkit, then Authenticate; for Codex run `codex mcp login clatterkit`. Free sounds are CC0: use them anywhere, no credit needed.
+No account is needed to search, listen and download 25 sounds a day. Sign in with a free account to download every free sound: in Claude Code type `/mcp`, choose clatterkit, then Authenticate; for Codex run `codex mcp login clatterkit`. Free sounds are CC0: use them anywhere, no credit needed.
 
 ## Install
 
@@ -29,7 +29,7 @@ Start a new session afterwards.
 
 ## What is inside
 
-- **One skill**, `game-and-video-sounds`: plain instructions for finding sounds and adding them to a project.
+- **Two skills**, plain instructions for your AI app: `add-game-sounds` finds the moments in a game that need a sound, lets you pick by ear and connects them; `find-sounds` is for single sounds, music, videos and apps.
 - **One connection** to `https://clatterkit.com/mcp/sounds`, run by Clatterkit.
 
 The plugin has no scripts or hooks, and nothing runs on your computer by itself. When you ask for files, your AI app downloads them from clatterkit.com.
